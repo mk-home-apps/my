@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="My Finance">
 <meta name="theme-color" content="#100e0d">
 <title>My Finance</title>
@@ -19,19 +21,13 @@ a{background:#dcbf94;color:#1a1512;text-decoration:none;font-weight:600;padding:
 <body>
 <img src="gold-180.png" alt="">
 <h1>My Finance</h1>
-<p id="how">Stay on this page. Tap Share, then Add to Home Screen. Tap Open only after that.</p>
-<a id="open" href="https://script.google.com/macros/s/AKfycbz4Xx7KanLjqimY_-uj4gJ3V6Z2RZFaiL9A01bQ9MzirC1KU2jHU99kmlbvQwnN8D-8/exec">Open</a>
+<p id="how">Tap Share, then Add to Home Screen.</p>
+<a id="open" href="https://script.google.com/macros/s/AKfycbz4Xx7KanLjqimY_-uj4gJ3V6Z2RZFaiL9A01bQ9MzirC1KU2jHU99kmlbvQwnN8D-8/exec">Open the app</a>
 <script>
-// The icon saves the address with #go and opens in a new tab, so it goes straight to the app.
-// A tab that first showed this page stays here, even after a reload, so the icon can be added.
-var here = false;
-try { here = sessionStorage.getItem("adding") === "1"; } catch (e) {}
-if (location.hash === "#go" && !here) {
+// Safari always stays on this page. Only the Home Screen icon goes straight to the app.
+if (navigator.standalone === true) {
   document.getElementById("how").textContent = "Opening…";
   location.replace(document.getElementById("open").href);
-} else {
-  try { sessionStorage.setItem("adding", "1"); } catch (e) {}
-  if (location.hash !== "#go") history.replaceState(null, "", "#go");
 }
 </script>
 </body>
